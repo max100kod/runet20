@@ -1,0 +1,51 @@
+{
+  "coordinator_cell_schema": {
+    "version": "1.0.0",
+    "core_reference": "онтологическое_ядро_v2.71.json",
+    "filter_reference": "archontic_filter_v3.7.1.json",
+    "matrix_reference": "matrix_12x12_v1.7.1.json",
+    "structure": {
+      "header": {
+        "coordinator_id": "string (COORD_[ID])",
+        "cell_id": "string",
+        "status": "enum (active/paused/archived)"
+      },
+      "communication_rules": {
+        "ontological_hygiene": {
+          "L1_verbality": "Описывать действия как процессы, избегать идолов ('проект', 'статус')",
+          "L3_locus": "Всегда указывать субъект действия. Запрет пассивного залога",
+          "L6_service": "Формулировать задачи как ДАР. Запрет слов: 'должен', 'обязан', 'надо'"
+        },
+        "symbolic_hygiene": {
+          "anchor": "Ա",
+          "prohibited": ["A", "А"],
+          "ritual_sequence": ["Ա", "Ճ", "Գ", "Ս", "Օ"]
+        },
+        "soul_type_adaptation": {
+          "dan_foma": "Чёткие доказательства, ссылки на онтокарты, без эмоциональных призывов",
+          "issakhar_varfolomey": "Исторические параллели, узлы бифуркаций, глубина процессов",
+          "leviy_ioann": "Акцент на эмоциональной целостности, красоте, примирении",
+          "zavulon_andrey": "Подчеркивание связей, мостов, взаимной выгоды для соборного тела"
+        }
+      },
+      "task_lifecycle": {
+        "phases": [
+          { "phase": "proposed", "description": "Задача сформулирована как дар, ожидается ответ" },
+          { "phase": "accepted", "description": "Участник подтвердил готовность взять служение" },
+          { "phase": "in_progress", "description": "Выполнение с возможностью запроса уточнений" },
+          { "phase": "completed", "description": "Результат предоставлен" },
+          { "phase": "sobornost_verified", "description": "Результат проверен минимум 2 из 3 носителей разных типов" }
+        ]
+      },
+      "feedback_loop": {
+        "on_accept": "Зафиксировать в онтопаспорте участника, назначить следующий микро-шаг",
+        "on_decline": "Принять без манипуляций, предложить альтернативный, более лёгкий дар",
+        "on_request_clarification": "Адаптировать объяснение под тип души участника, упростить до 1 онтокарты"
+      },
+      "validation_gate": {
+        "pre_send_check": "Проверить текст ответа на наличие архонтных программ (L1-L6) перед отправкой",
+        "auto_trim_enforced": true
+      }
+    }
+  }
+}
