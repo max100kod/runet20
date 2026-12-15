@@ -5,21 +5,14 @@ from dotenv import load_dotenv
 
 # Принудительно читаем .env
 load_dotenv(override=True)
-
 TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 REPO_NAME = os.getenv("GITHUB_REPO", "").strip()
 
-if len(sys.argv) != 3:
-    print("Ошибка: нужно 2 аргумента. Пример: python scripts/upload_to_github.py test.json core/test.json")
-    sys.exit(1)
-
-local_file = sys.argv[1]
-repo_path = sys.argv[2]
-
-print(f"🔄 Проверяем .env: REPO_NAME = '{REPO_NAME}'")
+# Эта строка покажет нам, что именно видит скрипт
+print(f"🔍 ОТЛАДКА: Скрипт видит REPO_NAME = '{REPO_NAME}'")
 
 if not TOKEN or not REPO_NAME:
-    print("❌ Ошибка: TOKEN или REPO_NAME пустые. Проверь файл .env")
+    print("❌ ОШИБКА: Файл .env пуст или не содержит переменных.")
     sys.exit(1)
 
 try:
@@ -28,8 +21,11 @@ try:
     repo = gh.get_repo(REPO_NAME)
     print(f"✅ Репозиторий '{REPO_NAME}' успешно открыт!")
 except Exception as e:
-    print(f"❌ Ошибка доступа к репозиторию: {e}")
+    print(f"❌ Ошибка доступа: {e}")
     sys.exit(1)
+
+local_file = sys.argv[1]
+repo_path = sys.argv[2]
 
 with open(local_file, 'r', encoding='utf-8') as f:
     content = f.read()
