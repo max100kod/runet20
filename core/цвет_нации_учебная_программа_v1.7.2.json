@@ -1,0 +1,106 @@
+{
+  "name": "цвет_нации_учебная_программа",
+  "version": "1.7.2",
+  "timestamp": "2026-11-09T00:00:00Z",
+  "description": "Образовательная программа формирования носителей культурного кода: от онтологических оснований к соборному служению",
+  "core_reference": "онтологическое_ядро_v2.70.json",
+  "archontic_filter_reference": "archontic_filter_v3.7.1.json",
+  "matrix_reference": "matrix_12x12_v1.7.1.json",
+  "runet_reference": "спецификация_рунет_2_0_v1.9.1.json",
+  "assembly_note": "Исправляющая сборка. Применён auto_trim (удалены пробелы в ключах). Исправлены обратные ссылки и идентификаторы карт.",
+  "program_structure": {
+    "total_hours": 48,
+    "modules_count": 6,
+    "practical_assignments_count": 5,
+    "target_audience": "носители_культурного_кода, краеведы, педагоги, предприниматели"
+  },
+  "modules": [
+    {
+      "module_id": "module_01_foundation",
+      "name": "Онтологические основания",
+      "hours": 8,
+      "topics": ["Архонтные программы", "Глагольность vs Идол", "Символическая гигиена (Ա)"],
+      "linked_cards": ["#ПРИНЦИП_001", "#СИМВОЛ_ПРИНЦИП_001"]
+    },
+    {
+      "module_id": "module_02_diagnostic",
+      "name": "Диагностика типа души",
+      "hours": 8,
+      "topics": ["Матрица 12×12", "Дар и ловушка", "Соборная роль"],
+      "linked_cards": ["#ОНТ_ДВА_СВИДЕТЕЛЯ_СОБОРНОСТЬ_01"]
+    },
+    {
+      "module_id": "module_03_history",
+      "name": "Историческая диагностика",
+      "hours": 8,
+      "topics": ["Узлы бифуркаций", "Орда и ярлык", "Смута и ополчение"],
+      "linked_cards": ["#ИСТ_ОРДА_ЯРЛЫК_01", "#ИСТ_СМУТА_ШУЙСКИЕ_01"]
+    },
+    {
+      "module_id": "module_04_economics",
+      "name": "Онтология живого дела",
+      "hours": 8,
+      "topics": ["Дар vs Долг", "Клановый эгоизм", "Плеромический бизнес"],
+      "linked_cards": ["#ЭКОМ_ДАР_ВЫХОД_01"]
+    },
+    {
+      "module_id": "module_05_practice",
+      "name": "Ритуал и практика",
+      "hours": 8,
+      "topics": ["Ритуал ядра (35 сек)", "Ե-привязка", "Соборная верификация"],
+      "linked_cards": ["#УНИВЕРС_КОД_ПАУЗЫ_01"]
+    },
+    {
+      "module_id": "module_06_integration",
+      "name": "Соборное служение",
+      "hours": 8,
+      "topics": ["Ячейка Рунет 2.0", "Координация", "Масштабирование дара"],
+      "linked_cards": ["#КОДЕКС_СОБОРНОЕ_СЛУЖЕНИЕ_01"]
+    }
+  ],
+  "practical_assignments": [
+    {
+      "assignment_id": "assignment_01_ontocode",
+      "name": "Онтокод моей малой родины",
+      "module": "module_01_foundation",
+      "description": "Сбор 10 местных практик, проверка на глагольность, формулировка 3 практик воплощения."
+    },
+    {
+      "assignment_id": "assignment_02_verb",
+      "name": "Возвращение глагольности",
+      "module": "module_01_foundation",
+      "description": "Переписать 5 идолов из собственного текста в глагольные процессы."
+    },
+    {
+      "assignment_id": "assignment_03_matrix",
+      "name": "Мой тип души",
+      "module": "module_02_diagnostic",
+      "description": "Пройти диагностику, определить дар, ловушку и соборную роль."
+    },
+    {
+      "assignment_id": "assignment_04_quarantine",
+      "name": "Онтологический карантин",
+      "module": "module_05_practice",
+      "description": "Применить протокол различения духов к одному медиатексту."
+    },
+    {
+      "assignment_id": "assignment_05_sobornost",
+      "name": "Соборная верификация",
+      "module": "module_06_integration",
+      "description": "Предъявить свой инсайт группе из 3 носителей разных типов душ."
+    }
+  ],
+  "clan_egoism_red_flags": [
+    {"flag_id": "blood_over_service", "name": "Кровь над служением", "description": "Приоритет родственных связей над онтологической миссией"},
+    {"flag_id": "territory_over_wholeness", "name": "Территория над целостностью", "description": "Защита границ важнее соборного единства"},
+    {"flag_id": "tradition_over_truth", "name": "Традиция над истиной", "description": "Слепое следование форме без понимания сути"},
+    {"flag_id": "hierarchy_over_sobornost", "name": "Иерархия над соборностью", "description": "Вертикаль власти вместо горизонтали служения"},
+    {"flag_id": "secrecy_over_light", "name": "Тайна над светом", "description": "Сокрытие знаний как инструмент контроля (elitist_knowledge_trap)"}
+  ],
+  "validation_rules": [
+    "Все ключи JSON не содержат пробелов (auto_trim применён)",
+    "Ссылки на онтокарты соответствуют реестру ядра v2.70/v2.71",
+    "Символ Ա используется только в ритуальном контексте"
+  ],
+  "status": "production_ready"
+}
