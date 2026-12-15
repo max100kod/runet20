@@ -1,0 +1,23 @@
+name: Deploy Ontological Core
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'core/**'
+      - 'scripts/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy to Yandex Cloud (Placeholder)
+        run: |
+          echo "🚀 Подготовка к развертыванию в Yandex Cloud..."
+          echo "✅ Файлы ядра и скрипты готовы к сборке RAG-пайплайна."
+          # Здесь будет логика деплоя через yc cli или docker push
+          # Например: yc serverless container deploy ...
