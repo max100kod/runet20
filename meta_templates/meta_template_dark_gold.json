@@ -1,0 +1,63 @@
+{
+  "meta_template_dark_gold": {
+    "version": "1.0.0",
+    "name": "Тёмное золото (Dark Gold)",
+    "description": "Единый визуальный стиль для всех интерфейсов Рунет 2.0, отражающий онтологические принципы (пауза, дар, гигиена).",
+    "core_reference": "онтологическое_ядро_v2.71.json",
+    "filter_reference": "archontic_filter_v3.7.1.json",
+    "design_principles": {
+      "L4_pause": "Обильное использование негативного пространства (whitespace) для визуального 'дыхания' и отсутствия фрагментации внимания.",
+      "L6_service": "Кнопки действий формулируются как приглашение ('Принять практику'), а не как приказ ('Исправить').",
+      "symbolic_hygiene": "Строгое использование символа Ա (U+0531). Запрет на визуальную подмену латинской или кириллической 'А'."
+    },
+    "color_palette": {
+      "background": {
+        "primary": "#0A0A0A",
+        "secondary": "#121212",
+        "surface": "#1E1E1E"
+      },
+      "text": {
+        "primary": "#E8DCC0",
+        "secondary": "#A89F8E",
+        "muted": "#6B6358"
+      },
+      "accent": {
+        "gold_primary": "#E0A526",
+        "gold_glow": "rgba(224, 165, 38, 0.15)",
+        "gold_hover": "#FFD76A"
+      },
+      "status": {
+        "verified": "#27AE60",
+        "risk": "#C0392B",
+        "warning": "#F39C12"
+      }
+    },
+    "typography": {
+      "font_family_primary": "'Inter', 'Noto Sans', sans-serif",
+      "font_family_serif": "'Merriweather', 'Noto Serif', serif",
+      "font_family_ritual": "'Noto Sans Armenian', serif",
+      "sizes": {
+        "h1": "2.5rem",
+        "h2": "1.75rem",
+        "body": "1rem",
+        "small": "0.875rem"
+      }
+    },
+    "bem_components": {
+      "ontocard": {
+        "block": ".ontocard",
+        "elements": [".ontocard__header", ".ontocard__content", ".ontocard__footer", ".ontocard__anchor"],
+        "modifiers": [".ontocard--verified", ".ontocard--risk", ".ontocard--pending"]
+      },
+      "ritual_anchor": {
+        "block": ".ritual-anchor",
+        "rules": "font-family: 'Noto Sans Armenian', serif; color: var(--accent-gold-primary); font-size: 1.2rem; user-select: none;"
+      }
+    },
+    "validation_rules": [
+      "Контраст текста к фону не менее 4.5:1",
+      "Символ Ա всегда рендерится шрифтом с гарантированной поддержкой армянской письменности",
+      "Отсутствие агрессивных анимаций (максимум 0.3s ease-in-out для сохранения L4 Паузы)"
+    ]
+  }
+}
