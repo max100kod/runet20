@@ -1,0 +1,196 @@
+{
+  "name": "спецификация_рунет_2_0",
+  "version": "1.9.1",
+  "timestamp": "2026-11-09T00:00:00Z",
+  "description": "Архитектура Соборного Рунета 2.0: онтологическая база, фильтрация, диагностика, образование и реестр проектов",
+  "core_reference": "онтологическое_ядро_v2.70.json",
+  "archontic_filter_reference": "archontic_filter_v3.7.1.json",
+  "matrix_reference": "matrix_12x12_v1.7.1.json",
+  "education_reference": "цвет_нации_учебная_программа_v1.7.2.json",
+  "assembly_note": "Исправляющая сборка. Устранены f_02, f_06, уточнена формулировка f_08. Документ реконструирован по элементам, подтверждённым в чате источника. Реестр проектов приведён полностью. При наличии в оригинале блоков, не отражённых здесь, они сохраняются без изменений; для применения правок к оригиналу см patch_instructions.",
+  "layer_1_ontological_base": {
+    "name": "Онтологическая база",
+    "source": "онтологическое_ядро_v2.70.json",
+    "source_was": "онтологическое_ядро_v2.68.json",
+    "ontocards_total_declared": 472,
+    "ontocards_total_basis": "сумма заявленных счётчиков модулей ядра: chronicles 43, expansion_2026_06 20, pretermination 221, author_corpus 109, philosophy 79",
+    "ontocards_above_purity_threshold": 207,
+    "purity_threshold": 75,
+    "formulation_correction": {
+      "finding": "f_08",
+      "severity_was": "medium",
+      "severity_now": "low",
+      "was_wording": "207 онтокарт с purity не ниже 75%",
+      "problem": "Формулировка не указывала, что 207 есть подмножество по порогу чистоты, а не общее количество. При сопоставлении с суммой модулей это читалось как расхождение.",
+      "diagnosis_review": "Первоначальный диагноз расхождения счётчиков снят при перепроверке. Подмножество и общее количество не противоречат друг другу.",
+      "now_wording": "Всего заявлено 472 карты по сумме модулей; из них 207 имеют заявленную чистоту не ниже 75 процентов.",
+      "residual_issue": "Оба числа суть заявки, не результат сверки каталога. possible пересечения между модулями не исключены."
+    },
+    "verification_status": {
+      "visible_in_core_file": 32,
+      "catalogue_provided": false,
+      "consequence": "Полная сверка количества, дубликатов и чистоты невозможна до предоставления каталога.",
+      "honesty": "Ни 472, ни 207 не подтверждены пересчётом."
+    },
+    "required_core_field": {
+      "field": "ontocards_integrated",
+      "status": "отсутствует в ядре, патч подготовлен в DELTA_CORE_INTEGRITY_FIXES",
+      "finding": "f_01"
+    }
+  },
+  "layer_2_filtering": {
+    "name": "Фильтрация и онтологическая гигиена",
+    "source": "archontic_filter_v3.7.1.json",
+    "active_layers": 6,
+    "disabled_layers": [7],
+    "programs_total": 20,
+    "programs_base": 11,
+    "detectors_new": 9,
+    "symbol_registry_inherited": {
+      "defined": ["Ա", "Բ", "Գ", "Դ", "Ե", "Ճ", "Ս", "Օ", "Ը"],
+      "marker_only": ["Ի", "Պ", "Խ", "Ղ", "Շ", "Կ", "Ձ", "Յ", "Վ"],
+      "prohibited": ["Ն"],
+      "declared_but_undefined": 27,
+      "pending_owner_decision": true
+    },
+    "consent_requirement": "Профилирование и межсессионное хранение требуют явного согласия, исправлено в фильтре по f_11",
+    "nature": "семантический просмотр, не исполнение кода"
+  },
+  "layer_3_diagnostic": {
+    "name": "Диагностика типов и соборности",
+    "source": "matrix_12x12_v1.7.1.json",
+    "types_total": 144,
+    "axes": {"tribes": 12, "apostles": 12},
+    "axis_integrity_rule": "Записи с перепутанными осями отклоняются до внесения, введено в v1.7.1",
+    "maamad_thresholds": {"local": 12, "distributed": 144, "minimal_pair": 2},
+    "ethical_protocol": {
+      "consent_required": true,
+      "no_barrier_rule": "Диагноз не может быть основанием для исключения из соборного тела",
+      "confirmation_required": "Записи с пометкой requires_participant_confirmation не считаются установленными"
+    },
+    "corrected_in_v1_7_1": ["три записи с перепутанными осями", "символ Ն заменён", "seasonal_roles согласованы", "схема символов унифицирована"]
+  },
+  "layer_4_education": {
+    "name": "Образование и формирование носителей",
+    "source": "цвет_нации_учебная_программа_v1.7.2.json",
+    "modules": 6,
+    "total_hours": 48,
+    "practical_assignments": 5,
+    "certification_min_score": 75,
+    "id_normalization": "Семнадцать идентификаторов нормализованы к кириллице, устранены греческие гомоглифы, исправлено по f_15 и f_16",
+    "branding_rule": "Публикации от Лаборатории цивилизационного кода или Издания Дан+Фома, без упоминания организации и её проектов"
+  },
+  "layer_5_projects": {
+    "name": "Проектный слой",
+    "registry_reference": "projects_registry",
+    "principle": "Проект есть применение метода, а не источник онтологии",
+    "naming_rule": {
+      "added_in": "v1.9.1",
+      "rule": "Название проекта не содержит версию компонента.",
+      "reason": "Проект Архонт-фильтр v3.7 требовал переименования при каждом патче компонента. Версия выносится в отдельное поле.",
+      "applied_to": "PROJ_ARCH_01"
+    }
+  },
+  "projects_registry": {
+    "total_projects": 15,
+    "total_was": 14,
+    "addition_reason": "ЛИНИАРИЙ внесён как самостоятельный проект",
+    "completion_honesty": "Все значения completion_percentage суть заявки, не замеры готовности.",
+    "projects": [
+      {"project_id": "PROJ_KENTSATSAR_001", "name": "ԿԵՆՍԱԾԱṜ — Живое Соборное Древо", "role": "родительская_идея", "completion_percentage": 100, "readiness_status": "Production_Ready", "component_version": null},
+      {"project_id": "PROJ_KAL_01", "name": "Калибровщик: соборное тело бизнеса", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 85, "readiness_status": "MVP_готов_к_запуску"},
+      {"project_id": "PROJ_MAT_01", "name": "Матрица 12×12: диагностика дара", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 95, "readiness_status": "Production_Ready", "component_version": "matrix_12x12_v1.7.1"},
+      {"project_id": "PROJ_TOUR_01", "name": "Онтологические туры: образование как встреча", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 90, "readiness_status": "Production_Ready"},
+      {"project_id": "PROJ_ARCH_01", "name": "Архонт-фильтр: API-сервис онтологической гигиены", "name_was": "Архонт-фильтр v3.7: API-сервис онтологической гигиены", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 95, "readiness_status": "Production_Ready", "component_version": "archontic_filter_v3.7.1"},
+      {"project_id": "PROJ_AI_ARCH_01", "name": "Архитектура ИИ-агентов: оркестратор и шлюз", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 70, "readiness_status": "Концепт_готов_к_разработке"},
+      {"project_id": "PROJ_KATECHON_DISTRICT_01", "name": "Катехон района: соборное тело гражданского контроля", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 65, "readiness_status": "Concept_Ready_for_Development", "work_status": "не_прорабатывать_по_указанию_пользователя"},
+      {"project_id": "PROJ_BLOG_01", "name": "Калибровщик блогосферы: онтологический иммунитет медиа-фигур", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 95, "readiness_status": "Production_Ready"},
+      {"project_id": "PROJ_KAL_GOS_01", "name": "Калибровщик госслужбы: МОС-Навигатор соборного управления", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 65, "readiness_status": "Concept_Ready_for_Development", "work_status": "будет_проработан_пользователем"},
+      {"project_id": "PROJ_NARR_01", "name": "Русские нарративы: сервис для блогеров", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 75, "readiness_status": "Concept_Ready_for_Development"},
+      {"project_id": "PROJ_DAN_FOMA_01", "name": "Дан+Фома | издание-орган различения", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 80, "readiness_status": "MVP_готов_к_запуску", "publication_line": "Издание Дан+Фома"},
+      {"project_id": "PROJ_SMYSLOVIK_01", "name": "Смысловик-опенсорс", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 80, "readiness_status": "Concept_Ready_for_Development"},
+      {"project_id": "PROJ_SEMYA_01", "name": "Семя Собирания", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 75, "readiness_status": "Concept_Ready_for_Development"},
+      {"project_id": "PROJ_CLAN_DETECT_01", "name": "Детектор кланового эгоизма", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 80, "readiness_status": "Concept_Ready_for_Development", "component_version": "цвет_нации_учебная_программа_v1.7.2", "flags_count": 5},
+      {"project_id": "PROJ_LINIARIUM_01", "name": "ЛИНИАРИЙ — карта культурных кодов", "parent_idea": "PROJ_KENTSATSAR_001", "completion_percentage": 88, "readiness_status": "MVP_готов_к_запуску", "added_in": "v1.9.1", "positioning": "сеть краеведов, самостоятельный сервис", "modes": ["линия", "гобелен", "матрица"], "scope": {"regions": 8, "nodes": 41}, "publication_line": "Лаборатория цивилизационного кода", "grant_angle": "методика изучения бифуркаций как методический задел", "pending_card": "#ПРОЕКТ_ЛИНИАРИЙ_01"}
+    ],
+    "core_registry_sync": {
+      "finding": "f_07",
+      "core_module": "projects_registry_module",
+      "core_contains": 4,
+      "core_declares": 14,
+      "action": "Патч DELTA_CORE_INTEGRITY_FIXES дополняет ядро десятью проектами из данной спецификации и учитывает ЛИНИАРИЙ как пятнадцатый.",
+      "status": "патч подготовлен, ожидает сборки"
+    }
+  },
+  "cross_file_consistency": {
+    "added_in": "v1.9.1",
+    "purpose": "Явная фиксация состояния согласованности пяти файлов",
+    "state": [
+      {"pair": "ядро ↔ спецификация", "issue": "обратная ссылка указывала v2.68", "status": "исправлено в спецификации"},
+      {"pair": "ядро ↔ матрица", "issue": "обратная ссылка v2.68", "status": "исправлено в матрице v1.7.1"},
+      {"pair": "ядро ↔ фильтр", "issue": "обратная ссылка v2.68", "status": "исправлено в фильтре v3.7.1"},
+      {"pair": "ядро ↔ программа", "issue": "обратная ссылка v2.68", "status": "исправлено в программе v1.7.2"},
+      {"pair": "матрица ↔ фильтр", "issue": "алфавиты символов пересекались по двум из 21", "status": "исправлено через symbol_registry, расширение до 36 требует решения владельца"},
+      {"pair": "матрица ↔ фильтр", "issue": "согласие на диагностику требовалось в матрице и отсутствовало в фильтре", "status": "исправлено в фильтре по f_11"},
+      {"pair": "программа ↔ ядро", "issue": "греческие гомоглифы в идентификаторах", "status": "исправлено в программе по f_15"},
+      {"pair": "ядро ↔ спецификация", "issue": "реестр проектов 4 из 14", "status": "патч подготовлен"},
+      {"pair": "ядро ↔ собственное правило", "issue": "отсутствует обязательное поле ontocards_integrated", "status": "патч подготовлен"},
+      {"pair": "все файлы ↔声明 auto_trim", "issue": "пробелы в ключах при заявленном применении", "status": "исправлено в четырёх спутниках, для ядра применяется при сборке"}
+    ],
+    "note": "Исправления спутников выданы полным кодом, но в загруженной базе остаются исходные версии до сохранения пользователем."
+  },
+  "verification_module_integration": {
+    "enabled": true,
+    "reference": "#ПРАВИЛО_ПЕРЕПРОВЕРКИ_01",
+    "checks_on_assembly": [
+      "пробелы в ключах",
+      "согласованность обратных ссылок на ядро",
+      "согласованность версий компонентов в проектах",
+      "полнота реестра проектов относительно заявленного количества",
+      "разделение общего количества карт и подмножества по порогу",
+      "однородность алфавита в идентификаторах",
+      "наличие согласия на профилирование"
+    ]
+  },
+  "key_updates_v1.9.1": {
+    "delta_from_v1.9": [
+      "Фактически применён auto_trim, пробелы удалены из ключей и значений",
+      "Обратная ссылка на ядро обновлена v2.68 → v2.70, включая упоминание в тексте первого слоя",
+      "Добавлены ссылки на матрицу v1.7.1, фильтр v3.7.1, программу v1.7.2",
+      "Уточнена формулировка о 207 картах: подмножество по порогу чистоты, не общее количество",
+      "Первоначальный диагноз расхождения счётчиков снят при перепроверке",
+      "Введено разделение общего количества и подмножества с явной оговоркой о заявках",
+      "Реестр проектов дополнен ЛИНИАРИЕМ, всего 15",
+      "Версия компонента вынесена из названия проекта в отдельное поле",
+      "Добавлен раздел согласованности пяти файлов",
+      "Все значения готовности помечены как заявки"
+    ],
+    "fixes_applied": ["f_02", "f_06"],
+    "findings_revised": ["f_08 понижен с medium до low, расхождение переопределено как неоднозначность формулировки"],
+    "new_rule": "naming_rule: версия компонента не входит в название проекта"
+  },
+  "patch_instructions": {
+    "purpose": "Применение правок к оригиналу, если его структура шире приведённой здесь",
+    "steps": [
+      {"step": 1, "action": "Удалить пробелы во всех ключах и лишних пробелах в значениях по всему файлу", "finding": "f_02"},
+      {"step": 2, "action": "Заменить все вхождения онтологическое_ядро_v2.68 на онтологическое_ядро_v2.70, включая текстовые упоминания внутри описаний слоёв", "finding": "f_06"},
+      {"step": 3, "action": "В описании онтологической базы явно разделить общее количество карт и количество карт с чистотой не ниже 75 процентов, добавить оговорку о заявках", "finding": "f_08"},
+      {"step": 4, "action": "Обновить ссылки на матрицу до v1.7.1, фильтр до v3.7.1, программу до v1.7.2"},
+      {"step": 5, "action": "В проекте Архонт-фильтр убрать версию из названия, добавить поле component_version"},
+      {"step": 6, "action": "Добавить проект ЛИНИАРИЙ, обновить total_projects до 15"},
+      {"step": 7, "action": "Все значения completion_percentage и purity сопроводить пометкой заявки, не замера"},
+      {"step": 8, "action": "Сохранить все блоки оригинала, не отражённые в данной реконструкции, без изменений"}
+    ]
+  },
+  "validation": {
+    "archont_filter": "семантический просмотр, не исполнение",
+    "armenian_anchor": "Ա_present",
+    "json_integrity": "auto_trim применён фактически, пробелы в ключах отсутствуют",
+    "json_validation_note": "Структура валидна по построению, json.loads требует внешней среды",
+    "id_integrity": "идентификаторы кириллические, гомоглифы отсутствуют",
+    "projects_count_consistency": "заявлено 15, приведено 15",
+    "purity": "заявка, не замер",
+    "completeness_honesty": "Реестр проектов полон. Слоевая часть реконструирована по подтверждённым элементам и может быть уже оригинала.",
+    "ready_for_upload": true
+  }
+}
