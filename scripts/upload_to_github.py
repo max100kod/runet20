@@ -1,39 +1,32 @@
 import sys
 import os
-from github import Github, Auth
-from dotenv import load_dotenv
+import subprocess
+import shutil
 
-# Принудительно читаем .env
-load_dotenv(override=True)
-TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-REPO_NAME = os.getenv("GITHUB_REPO", "").strip()
-
-# Эта строка покажет нам, что именно видит скрипт
-print(f"🔍 ОТЛАДКА: Скрипт видит REPO_NAME = '{REPO_NAME}'")
-
-if not TOKEN or not REPO_NAME:
-    print("❌ ОШИБКА: Файл .env пуст или не содержит переменных.")
-    sys.exit(1)
-
-try:
-    auth = Auth.Token(TOKEN)
-    gh = Github(auth=auth)
-    repo = gh.get_repo(REPO_NAME)
-    print(f"✅ Репозиторий '{REPO_NAME}' успешно открыт!")
-except Exception as e:
-    print(f"❌ Ошибка доступа: {e}")
+if len(sys.argv) != 3:
+    print("Использование: python upload_to_github.py <локальный_файл> <путь_в_репо>")
     sys.exit(1)
 
 local_file = sys.argv[1]
 repo_path = sys.argv[2]
 
-with open(local_file, 'r', encoding='utf-8') as f:
-    content = f.read()
+print(f"Загрузка: {local_file} -> {repo_path}")
+
+# Создаем папку, если её нет
+os.makedirs(os.path.dirname(repo_path), exist_ok=True)
+
+# Копируем файл
+shutil.copy(local_file, repo_path)
 
 try:
-    existing = repo.get_contents(repo_path)
-    repo.update_file(repo_path, "Update via script", content, existing.sha)
-    print(f"✅ Обновлен: {repo_path}")
-except Exception:
-    repo.create_file(repo_path, "Create via script", content)
-    print(f"✅ Создан: {repo_path}")
+    print("Синхронизация с GitHub...")
+    subprocess.run(["git", "pull", "origin", "main"], check=True, capture_output=True)
+    subprocess.run(["git", "add", repo_path], check=True)
+    subprocess.run(["git", "commit", "-m", f"Update {repo_path} via script"], check=True, capture_output=True)
+    subprocess.run(["git", "push", "origin", "main"], check=True)
+    print(f"Успешно загружен в GitHub: {repo_path}")
+except subprocess.CalledProcessError as e:
+    print(f"Ошибка git: {e}")
+    if hasattr(e, "stderr") and e.stderr:
+        print(f"Детали: {e.stderr.decode('utf-8')}")
+    sys.exit(1)
