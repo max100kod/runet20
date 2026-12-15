@@ -1,0 +1,52 @@
+name: Validate Ontological Core
+
+on:
+  push:
+    paths:
+      - 'core/**.json'
+      - 'meta_templates/**.json'
+  pull_request:
+    paths:
+      - 'core/**.json'
+      - 'meta_templates/**.json'
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Validate JSON and Auto-trim check
+        run: |
+          python -c "
+import json, sys, os
+errors = []
+for root, dirs, files in os.walk('core'):
+    for file in files:
+        if file.endswith('.json'):
+            filepath = os.path.join(root, file)
+            try:
+                with open(filepath, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                def check_spaces(d, path=''):
+                    for k, v in d.items():
+                        if k != k.strip():
+                            errors.append(f'{filepath}: Пробел в ключе \"{k}\" по пути {path}')
+                        if isinstance(v, dict):
+                            check_spaces(v, f'{path}.{k}')
+                check_spaces(data)
+            except json.JSONDecodeError as e:
+                errors.append(f'{filepath}: Невалидный JSON - {e}')
+if errors:
+    for err in errors:
+        print(f'❌ {err}')
+    sys.exit(1)
+else:
+    print('✅ Все JSON файлы валидны и прошли проверку auto_trim.')
+"
