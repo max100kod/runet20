@@ -1,0 +1,33 @@
+{
+  "business_ontopasport_schema": {
+    "version": "1.0.0",
+    "core_reference": "онтологическое_ядро_v2.71.json",
+    "filter_reference": "archontic_filter_v3.7.1.json",
+    "structure": {
+      "header": {
+        "business_id": "string (BIZ_[ID])",
+        "name": "string",
+        "industry": "string",
+        "owner_soul_type": { "tribe": "string", "apostle": "string", "archetype": "string" },
+        "status": "enum (archontic/calibrating/pleeromic)",
+        "consent": "boolean"
+      },
+      "archontic_audit": {
+        "layers": {
+          "L1_ontobase": { "score": "number", "business_example": "string (подмена процесса объектом)" },
+          "L3_locus": { "score": "number", "business_example": "string (снятие ответственности)" },
+          "L6_service": { "score": "number", "business_example": "string (дар vs долг в прайсах)" }
+        },
+        "overall_ontosrelativity": "number (0-100)"
+      },
+      "transformation_plan": {
+        "steps": [{ "priority": "enum", "action": "string", "layer": "string", "timeline": "string" }],
+        "milestones": ["array"]
+      },
+      "integration": {
+        "cell_coordination": { "business_as_cell": "boolean", "integration_with_runet": "boolean" },
+        "ontocard_links": [{ "card_id": "string", "business_practice": "string", "implementation_status": "enum" }]
+      }
+    }
+  }
+}
