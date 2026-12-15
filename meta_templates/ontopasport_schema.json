@@ -1,0 +1,46 @@
+{
+  "ontopasport_schema": {
+    "version": "1.0.0",
+    "core_reference": "онтологическое_ядро_v2.71.json",
+    "filter_reference": "archontic_filter_v3.7.1.json",
+    "matrix_reference": "matrix_12x12_v1.7.1.json",
+    "education_reference": "цвет_нации_учебная_программа_v1.7.2.json",
+    "structure": {
+      "header": {
+        "id": "string (BLOGGER_[ID])",
+        "name": "string",
+        "platform": "enum (vk/telegram/youtube/multi)",
+        "soul_type": {
+          "tribe": "string (из 12 колен, matrix v1.7.1)",
+          "apostle": "string (из 12 апостолов, matrix v1.7.1)",
+          "archetype": "string (из 144 типов)",
+          "season": "enum (весна/лето/осень/зима)",
+          "sobornost_role": "string"
+        },
+        "status": "enum (verified/declared/pending)",
+        "consent": "boolean"
+      },
+      "archontic_audit": {
+        "layers": {
+          "L1_ontobase": { "score": "number (0-100)", "flags": ["array"], "reference": "archontic_filter_v3.7.1#layer_1" },
+          "L2_semantics": { "score": "number", "flags": [], "reference": "archontic_filter_v3.7.1#layer_2" },
+          "L3_locus": { "score": "number", "flags": [], "reference": "archontic_filter_v3.7.1#layer_3" },
+          "L4_pause_sobornost": { "score": "number", "flags": [], "reference": "archontic_filter_v3.7.1#layer_4" },
+          "L5_universal_codes": { "score": "number", "flags": [], "reference": "archontic_filter_v3.7.1#layer_5" },
+          "L6_service": { "score": "number", "flags": [], "reference": "archontic_filter_v3.7.1#layer_6" }
+        },
+        "overall_ontosrelativity": "number (0-100)",
+        "emptiness_level": "number (0-100%)"
+      },
+      "core_ideas_graph": {
+        "cards": [{ "card_id": "string", "connection_strength": "number (0-1)", "role": "string" }],
+        "dynamics": { "trend": "enum (growth/stable/decline)" }
+      },
+      "recommendations": {
+        "persona_development": [{ "priority": "enum", "action": "string", "rationale": "string" }],
+        "core_ritual": { "symbols": ["Ա", "Ճ", "Գ", "Ս", "Օ"], "practice": "string" },
+        "education_path": { "module": "string (из 6 модулей v1.7.2)", "assignment": "string" }
+      }
+    }
+  }
+}
