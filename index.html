@@ -11,11 +11,12 @@
         .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
         .hero p { max-width: 700px; margin: 0 auto; font-size: 1.1rem; color: var(--muted); line-height: 1.6; }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
-        .service-card { display: block; text-decoration: none; color: inherit; }
+        .service-card { display: block; text-decoration: none; color: inherit; cursor: pointer; }
         .service-card:hover .card { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .service-icon { font-size: 2.5rem; margin-bottom: 16px; }
         .service-card h3 { font-family: var(--ser); font-size: 1.3rem; color: var(--gold-hi); margin-bottom: 10px; }
         .service-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin: 0; }
+        .purpose { font-size: 0.85rem; color: var(--gold); margin-top: 8px; font-style: italic; }
     </style>
 </head>
 <body>
@@ -25,46 +26,49 @@
     <header class="hero">
         <div class="hero-symbol">Ա</div>
         <h1>РУНЕТ 2.0</h1>
-        <p>Онтологическое ядро Соборного Рунета. Архитектура смысла, различение истины, восстановление потока ресурса к территориям через живые культурные коды.</p>
+        <p>Система для работы с культурным кодом территорий. Помогает краеведам, педагогам и организаторам сообществ видеть живые связи между историей места и современностью.</p>
     </header>
 
     <main class="wrap">
         <div class="sec-head">
             <span class="sec-tag">Публичный контур</span>
-            <h2 class="sec-title">Демонстрация экосистемы</h2>
+            <h2 class="sec-title">Три направления работы</h2>
         </div>
 
         <div class="services-grid">
-            <a href="#" class="service-card">
+            <a href="liniarium.html" class="service-card">
                 <div class="card">
                     <div class="service-icon">🗺️</div>
                     <h3>ЛИНИАРИЙ</h3>
-                    <p>Карта культурных кодов регионов России. Онтологическая география смыслов от дельты Кубани до Байкала. Сеть краеведов как живая память территории.</p>
-                    <span class="pill verd mt-3">Демонстрация</span>
+                    <p>Интерактивная карта культурных кодов регионов России. Показывает, как исторические события разных эпох связаны между собой и формируют уникальный характер места.</p>
+                    <div class="purpose">Для краеведов, учителей, туристических гидов</div>
+                    <span class="pill verd mt-3">Смотреть карту</span>
                 </div>
             </a>
 
-            <a href="#" class="service-card">
+            <a href="russian-exodus.html" class="service-card">
                 <div class="card">
                     <div class="service-icon">🌊</div>
                     <h3>Русский исход</h3>
-                    <p>Краткая онтологическая диагностика ключевых исторических бифуркаций. Не смена власти, а онтологический переход: ветхое уступает место новому.</p>
-                    <span class="pill verd mt-3">Демонстрация</span>
+                    <p>Краткий разбор ключевых исторических переломов: что менялось в сознании людей, какие решения принимались и к чему это привело. Без идеологии — только факты и их последствия.</p>
+                    <div class="purpose">Для всех, кто хочет понять историю без мифов</div>
+                    <span class="pill verd mt-3">Читать разбор</span>
                 </div>
             </a>
 
-            <a href="#" class="service-card">
+            <a href="maamad.html" class="service-card">
                 <div class="card">
                     <div class="service-icon">🕸️</div>
                     <h3>Соты Маамада</h3>
-                    <p>Маркеры распределенной соборности. Архитектура единства без иерархии, где каждый узел сети сохраняет автономию и связь с целым.</p>
-                    <span class="pill verd mt-3">Демонстрация</span>
+                    <p>Модель устойчивого сообщества, где каждый участник важен. Показывает, как построить сеть равных без иерархии, где каждый сохраняет автономию и связь с целым.</p>
+                    <div class="purpose">Для организаторов сообществ, НКО, локальных инициатив</div>
+                    <span class="pill verd mt-3">Изучить модель</span>
                 </div>
             </a>
         </div>
 
         <div class="panel mt-4" style="text-align: center; border-style: dashed;">
-            <p class="sub">Полная экосистема (155+ онтокарт, калибровщики, матрица 12×12) находится в закрытом контуре и доступна по запросу.</p>
+            <p class="sub">Полная система (155+ карт, инструменты диагностики, образовательные программы) находится в закрытом контуре и доступна по запросу.</p>
         </div>
     </main>
 
